@@ -24,6 +24,30 @@
           "value": "Fan 将这个端点比较用于奇数边正多边形的容量问题（猜想 5.6），把一般的锐角顶点三角形化归为等腰情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The case r=2, the closed upper fixed-angle bound and both moving-angle endpoints are included. The strict lower angle bound excludes π/2. When φ=2π/3 the interval collapses to a singleton, and masses may vanish.",
+        "correspondence": {
+          "conclusion": "For all permitted ψ the capacity is at most its value at ψ=2π−3φ. That endpoint is admissible and makes AC=BC, giving the source maximum with a weak inequality.",
+          "correspondence": "Each source clause is anchored to the frozen English README and to its literal Lean definition or quantified proposition. The decoded English and Chinese statements and assumptions carry the same formulas, domains, endpoint inequality and zero-mass convention.",
+          "definitions": "The frozen target realizes the unit-circle points via complex exponentials and probability measures on the actual finite subtype, integrates the r-power Euclidean distance, and takes the 1/r power of the supremal energy. The source maximum equals the supremum on the compact finite probability simplex.",
+          "hypotheses": "The real parameters satisfy r≥2, π/2<φ≤2π/3, and 0≤ψ≤2π−3φ. The angle restriction guarantees that BC is a longest chord, so the Lean comparison needs exactly these five inequalities.",
+          "reviewer": "site-review-z7GV89y8j3TwXdFdjT954ofw1v-f5r3sk7a_smO-cl0",
+          "scope": "The registered proposition is the particular comparison of Conjecture 5.9, posed by Fan and still open in the cited v1. The stronger monotonicity goal in §5.4.1 and Conjecture 5.6 are separate source questions.",
+          "source_statement": "Qiuling Fan, Riesz capacity ratios with negative exponents, arXiv:2609.11186v1, §5.4 Conjecture 5.9 and Figure 8 p. 19, with §3 pp. 8–9 for capacity and §5.4.1 pp. 20–21 for the chord formulas."
+        },
+        "dependencies": "The target imports Mathlib Bochner integration, probability measures, complex circle and real powers. The text comparison with the fixed upstream result is complete, and formal elaboration and proof verification belong to server and repository CI.",
+        "domains": "The ambient space is the Euclidean complex plane. The three vertex angles and the distance exponent are real. ProbabilityMeasure K ranges over all probability measures on the finite nonempty point subtype.",
+        "evidence": {
+          "audit_sha256": "7c07a450844f9ce64401cbfc9a4dc52023f13e698f343b916cbaa5e89dab8371",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e03818b628cf3f09e6c8bb5c6adcc8f9eb386aae7c3ce498a8250c22ac91accf"
+        },
+        "nonvacuity": "For r=2 and φ=7π/12, the angle ψ ranges over [0,π/4]. The vertices are distinct throughout the permissible domain and their finite set admits probability measures, with bounded pairwise distances.",
+        "preparer": "site-publication-315303d90cd6589dc4aa3ae7f02feb6f13484ca0",
+        "reviewer": "site-review-z7GV89y8j3TwXdFdjT954ofw1v-f5r3sk7a_smO-cl0",
+        "source_sha256": "d9aebd16d054ba3dfb6f1ccb1885395fd0d965ef1eeb51fba356710d208dcb9f",
+        "target_digest": "458aa43914aef1aff343c8c76cc2d5e797540fe1f9d152ed4f1c1d621305eb96"
+      },
       "source": {
         "authors": [
           "Qiuling Fan"
@@ -34,7 +58,7 @@
         "revision": "315303d90cd6589dc4aa3ae7f02feb6f13484ca0",
         "sha256": "d9aebd16d054ba3dfb6f1ccb1885395fd0d965ef1eeb51fba356710d208dcb9f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "458aa43914aef1aff343c8c76cc2d5e797540fe1f9d152ed4f1c1d621305eb96"
     }
   }

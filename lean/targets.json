@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072730-5533-fan-circle-capacity-conjecture-5-9",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonempty finite set $K\\subset\\mathbb{C}$ and real $r>0$, let $C_r(K)$ be its Riesz capacity with exponent $-r$. In Fan’s notation,\n$$\nC_r(K)=\\left(\\sup_{\\mu\\in\\mathcal P(K)}\\int_K\\int_K |x-y|^r\\,d\\mu(y)\\,d\\mu(x)\\right)^{1/r},\n$$\nwhere $\\mathcal P(K)$ is the set of all probability measures on $K$ and $|x-y|$ is Euclidean distance.\n\nFix any real $r\\ge 2$ and $\\pi/2<\\varphi\\le 2\\pi/3$. On the unit circle, fix $B=e^{i\\varphi}$ and $C=e^{-i\\varphi}$. For $0\\le\\psi\\le 2\\pi-3\\varphi$, put $A_\\psi=e^{i\\psi}$ and $K_\\psi=\\{A_\\psi,B,C\\}$. The chord $BC$ is a longest side of the triangle throughout this arc. The conjecture asserts that for every such $\\psi$,\n$$\nC_r(K_\\psi)\\le C_r(K_{2\\pi-3\\varphi}).\n$$\nAt the maximizing endpoint $\\psi=2\\pi-3\\varphi$, the chords $A_\\psi C$ and $BC$ have equal length.",
+          "title": "Fan’s Conjecture 5.9 on the Riesz capacity of a moving three-point set on the unit circle",
+          "value": "Fan uses this endpoint comparison as the reduction to an isosceles triangle in the odd regular polygon capacity problem (Conjecture 5.6)."
+        },
+        "zh": {
+          "statement": "对非空有限集 $K\\subset\\mathbb{C}$ 和实数 $r>0$，记 $C_r(K)$ 为指数 $-r$ 的 Riesz 容量。按 Fan 的记号，\n$$\nC_r(K)=\\left(\\sup_{\\mu\\in\\mathcal P(K)}\\int_K\\int_K |x-y|^r\\,d\\mu(y)\\,d\\mu(x)\\right)^{1/r},\n$$\n其中 $\\mathcal P(K)$ 是 $K$ 上所有概率测度的集合，$|x-y|$ 是欧氏距离。\n\n任取实数 $r\\ge 2$ 与 $\\pi/2<\\varphi\\le 2\\pi/3$。在单位圆上固定 $B=e^{i\\varphi}$ 和 $C=e^{-i\\varphi}$。对 $0\\le\\psi\\le 2\\pi-3\\varphi$，令 $A_\\psi=e^{i\\psi}$，$K_\\psi=\\{A_\\psi,B,C\\}$。在这段圆弧上，弦 $BC$ 始终是三角形的一条最长边。猜想断言，对每个这样的 $\\psi$ 都有\n$$\nC_r(K_\\psi)\\le C_r(K_{2\\pi-3\\varphi}).\n$$\n在容量达到最大值的端点 $\\psi=2\\pi-3\\varphi$，弦 $A_\\psi C$ 与 $BC$ 等长。",
+          "title": "Fan 猜想 5.9：单位圆上移动三点集的 Riesz 容量",
+          "value": "Fan 将这个端点比较用于奇数边正多边形的容量问题（猜想 5.6），把一般的锐角顶点三角形化归为等腰情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Qiuling Fan"
+        ],
+        "locator": "§5.4, Conjecture 5.9 and Figure 8, printed p. 19 (PDF p. 19).",
+        "path": "README.md",
+        "prior_credit": "Qiuling Fan posed Conjecture 5.9. Clark and Laugesen provide the three-point energy formula used in Fan’s Lemma 5.7. The TrureTuring declaration D5.S3.Geometry.Distances.FanCircleCapacity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the endpoint comparison for all parameters and probability measures in the stated domain.",
+        "revision": "315303d90cd6589dc4aa3ae7f02feb6f13484ca0",
+        "sha256": "d9aebd16d054ba3dfb6f1ccb1885395fd0d965ef1eeb51fba356710d208dcb9f"
+      },
+      "state": "preparing",
+      "target_digest": "458aa43914aef1aff343c8c76cc2d5e797540fe1f9d152ed4f1c1d621305eb96"
+    }
+  }
 }

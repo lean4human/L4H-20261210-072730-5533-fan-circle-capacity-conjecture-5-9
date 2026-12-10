@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For r = 2 the positive-power distance is well-defined even on the diagonal. Zero singleton masses remain permitted, and the real reciprocal exponent is defined for all admitted r.",
+      "clause": "capacity",
+      "conclusion": "The Lean capacity value is the same quantity on both sides of the conjectured inequality. The source maximum agrees with the supremum because energy is a continuous finite sum on the compact closed probability simplex.",
+      "definitions": "Fan §3 pp. 8–9 defines C_r = Cap_{−r} as the 1/r power of maximal positive-order distance energy. The nested integrals with dist and the expression sSup raised to r⁻¹ implement that definition exactly on the finite point subtype.",
+      "dependencies": "The imports provide probability measures on subtypes, the Bochner integral and real powers. On the actual finite complex set this realizes the ordinary finite sum in source equation (2).",
+      "hypotheses": "The sets used in the proposition are finite nonempty sets in the complex plane, identified with the Euclidean plane. Each probability measure on the set has total mass one and may assign zero mass to vertices by equation (2).",
+      "nonvacuity": "Each three-point set contains its B vertex, so it admits a Dirac probability measure. The distances are bounded by 2 and the integrals are finite. The nonempty compact simplex gives a finite attained energy maximum.",
+      "quantifiers": "The definition ranges over every probability measure on the finite set K, encoded by the full Set.range of fanCircleEnergy r K. The target universally quantifies real r with r ≥ 2, hence r is positive.",
+      "scope_and_credit": "The capacity and energy definitions are Fan’s notation from §1.1 and §3. Fan credits the three-point optimizer formula in Lemma 5.7 to Clark and Laugesen Theorem 8, while the moving-point comparison is Fan’s Conjecture 5.9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At ψ=0 the moving point is 1 and AB=AC. When φ=2π/3, the moving interval is the singleton ψ=0 and all three chords have equal lengths. The excluded lower endpoint φ=π/2 stays excluded.",
+      "clause": "circle-points",
+      "conclusion": "The same fixed chord and moving vertex appear in both arguments to fanCircleCapacity. At the right endpoint the angle (φ+ψ)/2 is π−φ, so AC=BC as specified by Fan.",
+      "definitions": "The expression Complex.exp ((angle : ℂ) * Complex.I) is the point exp(i angle) on the complex unit circle. fanCirclePoints uses exactly the angles ψ, φ and −φ as an unordered finite Set ℂ.",
+      "dependencies": "The complex-circle and real-power Mathlib imports supply the coordinates and metric operations. The chord identification uses the ordinary complex-plane Euclidean distance and the source chord identities.",
+      "hypotheses": "The imposed angle bounds yield 0 < (φ−ψ)/2 ≤ (φ+ψ)/2 ≤ π−φ < π/2. By the chord formulas in §5.4.1, AB ≤ AC ≤ BC follows from monotonic sine on this interval.",
+      "nonvacuity": "For every π/2<φ≤2π/3, the permitted upper bound 2π−3φ is nonnegative. The displayed chord bounds give positive lengths and three distinct vertices, so the geometric domain is inhabited.",
+      "quantifiers": "For each admitted real pair φ and ψ the three vertices are determined by their polar angles. Fixing φ fixes B and C while universal ψ ranges over the whole permitted motion.",
+      "scope_and_credit": "The geometric construction is exactly Fan’s §5.4, Figure 8 and Conjecture 5.9, with the chord formulas in §5.4.1. The set is represented directly by complex coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value r=2 is included, φ=π/2 is excluded, φ=2π/3 is included, and both endpoints of the ψ interval are included. Equation (2) uses m_i≥0 so zero masses are included.",
+      "clause": "parameter-domain",
+      "conclusion": "Each admissible triple is required to satisfy the endpoint comparison. The implication chain faithfully expresses the universally quantified conditional assertion over this domain.",
+      "definitions": "The real numbers r, phi and psi are respectively the positive-order exponent and the fixed and moving polar angles. Real.pi denotes π; the capacity uses ProbabilityMeasure K without any positive-singleton-mass predicate.",
+      "dependencies": "Real.pi and real arithmetic express the literal bounds. ProbabilityMeasure on the finite point set implements the closed simplex used in the source and includes the two-point support described by Lemma 5.7.",
+      "hypotheses": "The five Lean comparisons read 2 ≤ r, π/2 < φ, φ ≤ 2π/3, 0 ≤ ψ and ψ ≤ 2π−3φ. This is the entire closed moving interval and half-open fixed-angle range printed in Conjecture 5.9.",
+      "nonvacuity": "For example r=2, φ=7π/12, ψ=0 satisfies all five comparisons, with positive interval length π/4. Setting φ=2π/3, ψ=0 also satisfies the closed upper boundary.",
+      "quantifiers": "The leading universal quantifier binds the three independent real parameters r, phi and psi, followed by implication from each of the five source restrictions in the same conjunction of hypotheses.",
+      "scope_and_credit": "The real parameter domain follows the explicit statement of Fan’s Conjecture 5.9 on p. 19. The zero-mass convention follows Fan’s §3 equation (2) on p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When ψ is the right endpoint both sets are identical and the bound is reflexive. The case φ=2π/3 has only that endpoint. At r=2 the weak relation accommodates equal capacity values.",
+      "clause": "endpoint-maximality",
+      "conclusion": "The relation is ≤ from C_r(K_ψ) to C_r(K_{2π−3φ}). Since the endpoint is admissible, this proves that the maximum is attained there, as Conjecture 5.9 asks. Equality at other angles is allowed.",
+      "definitions": "The right argument uses the same fanCirclePoints with ψ replaced by 2 * Real.pi − 3 * phi. This substitutes the source maximizing angle while keeping the two symmetric vertices and r fixed.",
+      "dependencies": "The endpoint comparison depends on the three preceding definitions and five restrictions. The target imports only Mathlib modules. The supplied proof references the separately pinned TrureTuring declaration with exactly this signature.",
+      "hypotheses": "The inequality is conditioned on exactly the five source bounds. The upper endpoint belongs to the permitted interval for every admitted φ and is geometrically characterized by AC=BC.",
+      "nonvacuity": "There are genuine moving intervals, for instance φ=7π/12 gives ψ in [0,π/4]. Every endpoint set and every interior set has well-defined finite capacity, so the comparison has mathematical content.",
+      "quantifiers": "For each r and φ in the specified ranges and every admissible ψ, the capacity of the set at ψ is bounded above by the capacity of the set at the fixed right endpoint.",
+      "scope_and_credit": "Fan stated the endpoint comparison on p. 19 and describes the unsuccessful monotonicity approach in §5.4.1 pp. 20–21. The TrureTuring result at 1161e97e2525bf5f234321685d4420c8c52f30a4 supplies the full endpoint bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e03818b628cf3f09e6c8bb5c6adcc8f9eb386aae7c3ce498a8250c22ac91accf",
+  "repository": "lean4human/L4H-20261210-072730-5533-fan-circle-capacity-conjecture-5-9",
+  "reviewer_operation": "site-review-z7GV89y8j3TwXdFdjT954ofw1v-f5r3sk7a_smO-cl0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the full statement of Conjecture 5.9 and Figure 8 on p. 19 against Fan’s capacity definitions in §1.1 and §3, and the chord lengths and open status in §5.4.1. Every substantive obligation is represented by the four anchored clauses: the capacity and measure convention, actual point set and longest chord, all real quantifiers and bounds with zero masses, and the endpoint maximum with its geometric characterization. The two decoded languages agree with these clauses. The source asks for the weak endpoint inequality, with the monotonicity approach a separate related goal. The frozen target has exactly the same domain and endpoint as the pinned TrureTuring theorem.",
+  "source_digest": "d9aebd16d054ba3dfb6f1ccb1885395fd0d965ef1eeb51fba356710d208dcb9f",
+  "target_id": "proposition"
+}

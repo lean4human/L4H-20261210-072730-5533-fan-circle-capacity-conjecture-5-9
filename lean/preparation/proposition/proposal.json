@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a nonempty finite set $K\\subset\\mathbb{C}$ and real $r>0$, let $C_r(K)$ be its Riesz capacity with exponent $-r$. In Fan’s notation,\n$$\nC_r(K)=\\left(\\sup_{\\mu\\in\\mathcal P(K)}\\int_K\\int_K |x-y|^r\\,d\\mu(y)\\,d\\mu(x)\\right)^{1/r},\n$$\nwhere $\\mathcal P(K)$ is the set of all probability measures on $K$ and $|x-y|$ is Euclidean distance.",
+      "id": "capacity",
+      "lean_fragment": "noncomputable def fanCircleEnergy\n    (r : ℝ) (K : Set ℂ) (mu : ProbabilityMeasure K) : ℝ :=\n  ∫ x : K, ∫ y : K, dist (x : ℂ) (y : ℂ) ^ r\n    ∂(mu : Measure K) ∂(mu : Measure K)\n\n/-- Riesz capacity with exponent -r in Fan's convention. -/\nnoncomputable def fanCircleCapacity (r : ℝ) (K : Set ℂ) : ℝ :=\n  (sSup (Set.range (fanCircleEnergy r K))) ^ r⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On the unit circle, fix $B=e^{i\\varphi}$ and $C=e^{-i\\varphi}$. For $0\\le\\psi\\le 2\\pi-3\\varphi$, put $A_\\psi=e^{i\\psi}$ and $K_\\psi=\\{A_\\psi,B,C\\}$. The chord $BC$ is a longest side of the triangle throughout this arc.",
+      "id": "circle-points",
+      "lean_fragment": "def fanCirclePoints (phi psi : ℝ) : Set ℂ :=\n  {Complex.exp ((psi : ℂ) * Complex.I),\n    Complex.exp ((phi : ℂ) * Complex.I),\n    Complex.exp ((-phi : ℂ) * Complex.I)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $r,\\varphi,\\psi$ are real and satisfy $r\\ge 2$, $\\pi/2<\\varphi\\le 2\\pi/3$, and $0\\le\\psi\\le 2\\pi-3\\varphi$. Probability measures may assign zero mass to a point of $K_\\psi$.",
+      "id": "parameter-domain",
+      "lean_fragment": "  ∀ (r phi psi : ℝ), 2 ≤ r →\n    Real.pi / 2 < phi → phi ≤ 2 * Real.pi / 3 →\n    0 ≤ psi → psi ≤ 2 * Real.pi - 3 * phi →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture asserts that for every such $\\psi$,\n$$\nC_r(K_\\psi)\\le C_r(K_{2\\pi-3\\varphi}).\n$$\nAt the maximizing endpoint $\\psi=2\\pi-3\\varphi$, the chords $A_\\psi C$ and $BC$ have equal length.",
+      "id": "endpoint-maximality",
+      "lean_fragment": "    fanCircleCapacity r (fanCirclePoints phi psi) ≤\n      fanCircleCapacity r (fanCirclePoints phi (2 * Real.pi - 3 * phi))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-315303d90cd6589dc4aa3ae7f02feb6f13484ca0",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition encodes the actual three complex unit-circle points, the energy over all probability measures and their Riesz capacity. It states the endpoint maximality for every real parameter triple in the original ranges.",
+      "credit": "Qiuling Fan posed Conjecture 5.9 in arXiv:2609.11186v1, p. 19, on 10 September 2026. Clark and Laugesen are credited for the three-point energy formula in Lemma 5.7. The separately pinned TrureTuring theorem provides the formal resolution.",
+      "motivation": "Fan uses this fixed-longest-chord comparison to reduce acute vertex triangles to an isosceles case in the odd regular polygon energy problem of Conjecture 5.6. The endpoint comparison is the missing Step 2 described in §5.4.",
+      "statement": "For a nonempty finite set $K\\subset\\mathbb{C}$ and real $r>0$, let $C_r(K)$ be its Riesz capacity with exponent $-r$. In Fan’s notation,\n$$\nC_r(K)=\\left(\\sup_{\\mu\\in\\mathcal P(K)}\\int_K\\int_K |x-y|^r\\,d\\mu(y)\\,d\\mu(x)\\right)^{1/r},\n$$\nwhere $\\mathcal P(K)$ is the set of all probability measures on $K$ and $|x-y|$ is Euclidean distance.\n\nFix any real $r\\ge 2$ and $\\pi/2<\\varphi\\le 2\\pi/3$. On the unit circle, fix $B=e^{i\\varphi}$ and $C=e^{-i\\varphi}$. For $0\\le\\psi\\le 2\\pi-3\\varphi$, put $A_\\psi=e^{i\\psi}$ and $K_\\psi=\\{A_\\psi,B,C\\}$. The chord $BC$ is a longest side of the triangle throughout this arc. The conjecture asserts that for every such $\\psi$,\n$$\nC_r(K_\\psi)\\le C_r(K_{2\\pi-3\\varphi}).\n$$\nAt the maximizing endpoint $\\psi=2\\pi-3\\varphi$, the chords $A_\\psi C$ and $BC$ have equal length.",
+      "title": "Fan’s Conjecture 5.9 on the Riesz capacity of a moving three-point set on the unit circle"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 命题以实际的三个复数单位圆点定义点集，涵盖所有概率测度及其距离能量，并在原文全部实参数范围内陈述 Riesz 容量的端点最大性。",
+      "credit": "Qiuling Fan 在 2026 年 9 月 10 日的 arXiv:2609.11186v1 第 19 页提出猜想 5.9。引理 5.7 的三点集能量公式归功于 Clark 与 Laugesen。固定版本的 TrureTuring 定理提供该猜想的形式化解答。",
+      "motivation": "Fan 在奇数边正多边形能量问题（猜想 5.6）中，需要将一般锐角顶点三角形化归为两条最长边等长的等腰情形。第 5.4 节的端点比较正是该归约中尚未完成的第二步。",
+      "statement": "对非空有限集 $K\\subset\\mathbb{C}$ 和实数 $r>0$，记 $C_r(K)$ 为指数 $-r$ 的 Riesz 容量。按 Fan 的记号，\n$$\nC_r(K)=\\left(\\sup_{\\mu\\in\\mathcal P(K)}\\int_K\\int_K |x-y|^r\\,d\\mu(y)\\,d\\mu(x)\\right)^{1/r},\n$$\n其中 $\\mathcal P(K)$ 是 $K$ 上所有概率测度的集合，$|x-y|$ 是欧氏距离。\n\n任取实数 $r\\ge 2$ 与 $\\pi/2<\\varphi\\le 2\\pi/3$。在单位圆上固定 $B=e^{i\\varphi}$ 和 $C=e^{-i\\varphi}$。对 $0\\le\\psi\\le 2\\pi-3\\varphi$，令 $A_\\psi=e^{i\\psi}$，$K_\\psi=\\{A_\\psi,B,C\\}$。在这段圆弧上，弦 $BC$ 始终是三角形的一条最长边。猜想断言，对每个这样的 $\\psi$ 都有\n$$\nC_r(K_\\psi)\\le C_r(K_{2\\pi-3\\varphi}).\n$$\n在容量达到最大值的端点 $\\psi=2\\pi-3\\varphi$，弦 $A_\\psi C$ 与 $BC$ 等长。",
+      "title": "Fan 猜想 5.9：单位圆上移动三点集的 Riesz 容量"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072730-5533-fan-circle-capacity-conjecture-5-9",
+  "review_scope": {
+    "boundary_cases": "The case r=2, the closed upper fixed-angle bound and both moving-angle endpoints are included. The strict lower angle bound excludes π/2. When φ=2π/3 the interval collapses to a singleton, and masses may vanish.",
+    "correspondence": {
+      "conclusion": "For all permitted ψ the capacity is at most its value at ψ=2π−3φ. That endpoint is admissible and makes AC=BC, giving the source maximum with a weak inequality.",
+      "correspondence": "Each source clause is anchored to the frozen English README and to its literal Lean definition or quantified proposition. The decoded English and Chinese statements and assumptions carry the same formulas, domains, endpoint inequality and zero-mass convention.",
+      "definitions": "The frozen target realizes the unit-circle points via complex exponentials and probability measures on the actual finite subtype, integrates the r-power Euclidean distance, and takes the 1/r power of the supremal energy. The source maximum equals the supremum on the compact finite probability simplex.",
+      "hypotheses": "The real parameters satisfy r≥2, π/2<φ≤2π/3, and 0≤ψ≤2π−3φ. The angle restriction guarantees that BC is a longest chord, so the Lean comparison needs exactly these five inequalities.",
+      "reviewer": "site-review-z7GV89y8j3TwXdFdjT954ofw1v-f5r3sk7a_smO-cl0",
+      "scope": "The registered proposition is the particular comparison of Conjecture 5.9, posed by Fan and still open in the cited v1. The stronger monotonicity goal in §5.4.1 and Conjecture 5.6 are separate source questions.",
+      "source_statement": "Qiuling Fan, Riesz capacity ratios with negative exponents, arXiv:2609.11186v1, §5.4 Conjecture 5.9 and Figure 8 p. 19, with §3 pp. 8–9 for capacity and §5.4.1 pp. 20–21 for the chord formulas."
+    },
+    "dependencies": "The target imports Mathlib Bochner integration, probability measures, complex circle and real powers. The text comparison with the fixed upstream result is complete, and formal elaboration and proof verification belong to server and repository CI.",
+    "domains": "The ambient space is the Euclidean complex plane. The three vertex angles and the distance exponent are real. ProbabilityMeasure K ranges over all probability measures on the finite nonempty point subtype.",
+    "nonvacuity": "For r=2 and φ=7π/12, the angle ψ ranges over [0,π/4]. The vertices are distinct throughout the permissible domain and their finite set admits probability measures, with bounded pairwise distances.",
+    "preparer": "site-publication-315303d90cd6589dc4aa3ae7f02feb6f13484ca0",
+    "reviewer": "site-review-z7GV89y8j3TwXdFdjT954ofw1v-f5r3sk7a_smO-cl0",
+    "source_sha256": "d9aebd16d054ba3dfb6f1ccb1885395fd0d965ef1eeb51fba356710d208dcb9f",
+    "target_digest": "458aa43914aef1aff343c8c76cc2d5e797540fe1f9d152ed4f1c1d621305eb96"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Qiuling Fan"
+    ],
+    "locator": "§5.4, Conjecture 5.9 and Figure 8, printed p. 19 (PDF p. 19).",
+    "path": "README.md",
+    "prior_credit": "Qiuling Fan posed Conjecture 5.9. Clark and Laugesen provide the three-point energy formula used in Fan’s Lemma 5.7. The TrureTuring declaration D5.S3.Geometry.Distances.FanCircleCapacity.result at 1161e97e2525bf5f234321685d4420c8c52f30a4 proves the endpoint comparison for all parameters and probability measures in the stated domain.",
+    "revision": "315303d90cd6589dc4aa3ae7f02feb6f13484ca0",
+    "sha256": "d9aebd16d054ba3dfb6f1ccb1885395fd0d965ef1eeb51fba356710d208dcb9f"
+  },
+  "source_digest": "d9aebd16d054ba3dfb6f1ccb1885395fd0d965ef1eeb51fba356710d208dcb9f",
+  "sources": {
+    "README.md": {
+      "sha256": "d9aebd16d054ba3dfb6f1ccb1885395fd0d965ef1eeb51fba356710d208dcb9f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure\nimport Mathlib.MeasureTheory.Measure.ProbabilityMeasure\nimport Mathlib.Analysis.SpecialFunctions.Complex.Circle\nimport Mathlib.Analysis.SpecialFunctions.Pow.Real\n\nopen MeasureTheory\n\n/-- The unit-circle points at polar angles psi, phi, and -phi. -/\ndef fanCirclePoints (phi psi : ℝ) : Set ℂ :=\n  {Complex.exp ((psi : ℂ) * Complex.I),\n    Complex.exp ((phi : ℂ) * Complex.I),\n    Complex.exp ((-phi : ℂ) * Complex.I)}\n\n/-- The distance energy of a probability measure on K. -/\nnoncomputable def fanCircleEnergy\n    (r : ℝ) (K : Set ℂ) (mu : ProbabilityMeasure K) : ℝ :=\n  ∫ x : K, ∫ y : K, dist (x : ℂ) (y : ℂ) ^ r\n    ∂(mu : Measure K) ∂(mu : Measure K)\n\n/-- Riesz capacity with exponent -r in Fan's convention. -/\nnoncomputable def fanCircleCapacity (r : ℝ) (K : Set ℂ) : ℝ :=\n  (sSup (Set.range (fanCircleEnergy r K))) ^ r⁻¹\n\ndef wishpool_target_prop : Prop :=\n  ∀ (r phi psi : ℝ), 2 ≤ r →\n    Real.pi / 2 < phi → phi ≤ 2 * Real.pi / 3 →\n    0 ≤ psi → psi ≤ 2 * Real.pi - 3 * phi →\n    fanCircleCapacity r (fanCirclePoints phi psi) ≤\n      fanCircleCapacity r (fanCirclePoints phi (2 * Real.pi - 3 * phi))\n",
+    "state": "preparing",
+    "target_digest": "458aa43914aef1aff343c8c76cc2d5e797540fe1f9d152ed4f1c1d621305eb96"
+  },
+  "target_id": "proposition"
+}
